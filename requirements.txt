@@ -1,0 +1,11 @@
+# Для сборки .exe на Windows через PyInstaller:
+kivy[base]>=2.2.1
+pyinstaller>=6.0
+
+# Эти два пакета нужны ТОЛЬКО на Windows — DLL-обвязка SDL2/GLEW для Kivy.
+# pip сам поставит их только под Windows благодаря условию sys_platform.
+kivy_deps.sdl2; sys_platform == 'win32'
+kivy_deps.glew; sys_platform == 'win32'
+
+# Для Android-сборки зависимости ставятся отдельно (см. buildozer.spec):
+#   pip install buildozer cython

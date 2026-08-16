@@ -8,18 +8,16 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
 
-# ВНИМАНИЕ: официальная поддержка PyQt5 в python-for-android экспериментальна.
-# Если сборка падает на "pyqt5" — это известное ограничение p4a/buildozer,
-# а не ошибка в коде приложения. Рабочая альтернатива — переписать интерфейс
-# на Kivy/KivyMD, для которых Buildozer поддерживается официально и стабильно.
-requirements = python3,pyqt5
+# Kivy — единственный UI-фреймворк с официальной стабильной поддержкой
+# в python-for-android / Buildozer. Никаких экспериментальных рецептов.
+requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 0
 
-# Иконка и заставка (опционально, положите свои файлы рядом со скриптом)
-# icon.filename = %(source.dir)s/icon.png
-# presplash.filename = %(source.dir)s/presplash.png
+# Иконка приложения (положите icon.png 512x512 рядом со скриптом —
+# он уже есть в архиве android_icons.zip, который я генерировал ранее)
+icon.filename = %(source.dir)s/icon.png
 
 android.api = 33
 android.minapi = 21
